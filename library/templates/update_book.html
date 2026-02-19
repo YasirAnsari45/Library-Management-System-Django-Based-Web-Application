@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Update Book Copies</title>
+
+<style>
+body {
+  font-family: Arial;
+  background:#f4f6f8;
+  padding:30px;
+}
+
+.box {
+  background:white;
+  padding:20px;
+  width:420px;
+  box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+input, button {
+  width:100%;
+  padding:8px;
+  margin-top:10px;
+}
+
+button {
+  background:#2563eb;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+.success { color:green; margin-top:10px; }
+.error { color:red; margin-top:10px; font-weight:bold; }
+</style>
+</head>
+
+<body>
+
+<h2>📘 Update Book Copies</h2>
+
+<div class="box">
+
+  <!-- ❌ ERROR STATE -->
+  {% if error %}
+    <p class="error">{{ error }}</p>
+    <a href="/books/">⬅ Back to Books</a>
+
+  <!-- ✅ NORMAL STATE -->
+  {% else %}
+    <p><b>Book:</b> {{ book.title }}</p>
+    <p><b>Total Copies:</b> {{ book.total_copies }}</p>
+    <p><b>Available Copies:</b> {{ book.available_copies }}</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <input
+        type="number"
+        name="new_copies"
+        placeholder="Enter new copies"
+        min="1"
+        required
+      >
+      <button>Add Copies</button>
+    </form>
+
+    {% if msg %}
+      <p class="success">{{ msg }}</p>
+    {% endif %}
+  {% endif %}
+
+</div>
+
+<script>
+console.log("Update book copies loaded");
+</script>
+
+</body>
+</html>

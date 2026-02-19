@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Import Library Records</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 40px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+  border-radius: 6px;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.info {
+  margin-top: 25px;
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.info b {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.note {
+  margin-top: 15px;
+  color: #555;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>📥 Import Library Records (Excel)</h2>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="excel" accept=".xlsx" required>
+    <button type="submit">Upload Excel</button>
+  </form>
+
+  <div class="info">
+    <b>Required Excel Columns (Order Matters):</b>
+    <ol>
+      <li>Student Name</li>
+      <li>Book Name</li>
+      <li>Author</li>
+      <li>Category</li>
+      <li>Issue Date</li>
+      <li>Due Date</li>
+      <li>Return Date</li>
+      <li>Fine</li>
+    </ol>
+  </div>
+
+  <div class="note">
+    • Use <b>.xlsx</b> format only<br>
+    • Dates should be in Excel date format<br>
+    • Leave <b>Return Date</b> empty if book is not returned<br>
+    • System will auto-mark status as ISSUED or RETURNED
+  </div>
+
+</div>
+
+</body>
+</html>

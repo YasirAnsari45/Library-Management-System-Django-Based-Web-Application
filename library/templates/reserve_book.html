@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reserve Book</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 30px;
+}
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #1e40af;
+  margin-top: 0;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-banner {
+  background: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #92400e;
+}
+
+.info-banner strong {
+  color: #78350f;
+}
+
+.workflow-banner {
+  background: #dbeafe;
+  border-left: 4px solid #2563eb;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #1e40af;
+}
+
+.workflow-banner h4 {
+  margin: 0 0 10px 0;
+  color: #1e40af;
+}
+
+.workflow-banner ol {
+  margin: 5px 0 5px 20px;
+  padding: 0;
+}
+
+.workflow-banner li {
+  margin: 5px 0;
+}
+
+.no-books-message {
+  background: #dbeafe;
+  border-left: 4px solid #2563eb;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.no-books-message h3 {
+  margin-top: 0;
+  color: #1e40af;
+  font-size: 18px;
+}
+
+.no-books-message p {
+  margin: 10px 0;
+  color: #1e40af;
+}
+
+.no-books-message .emoji {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.no-books-message a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.no-books-message a:hover {
+  background: #1d4ed8;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+  cursor: pointer;
+  background: white;
+}
+
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+select:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+  color: #9ca3af;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-top: 15px;
+  border-left: 4px solid #16a34a;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-top: 15px;
+  border-left: 4px solid #dc2626;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.required {
+  color: #dc2626;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a href="/" class="back-link">← Back to Dashboard</a>
+  
+  <div class="box">
+    <h2>📚 Reserve Book</h2>
+
+    <div class="info-banner">
+      💡 <strong>Note:</strong> You can only reserve books that are currently unavailable (out of stock).
+    </div>
+
+    <div class="workflow-banner">
+      <h4>🔄 How Auto-Issue Works:</h4>
+      <ol>
+        <li>✅ Student reserves an unavailable book</li>
+        <li>✅ When someone returns that book</li>
+        <li>✅ System automatically issues it to the first reserved student</li>
+        <li>✅ Reservation changes to "FULFILLED"</li>
+      </ol>
+    </div>
+
+    {% if books %}
+    <form method="post">
+      {% csrf_token %}
+
+      <!-- STUDENT DROPDOWN -->
+      <div class="form-group">
+        <label for="student">
+          Select Student <span class="required">*</span>
+        </label>
+        <select name="student" id="student" required>
+          <option value="">-- Choose a Student --</option>
+          {% for s in students %}
+            <option value="{{ s.id }}">
+              {{ s.name }} ({{ s.roll_no }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- BOOK DROPDOWN -->
+      <div class="form-group">
+        <label for="book">
+          Select Book <span class="required">*</span>
+        </label>
+        <select name="book" id="book" required>
+          <option value="">-- Choose a Book --</option>
+          {% for book in books %}
+            <option value="{{ book.id }}">
+              {{ book.title }} (Out of Stock)
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button type="submit">📖 Reserve Book</button>
+    </form>
+
+    {% else %}
+    <!-- NO BOOKS AVAILABLE FOR RESERVATION -->
+    <div class="no-books-message">
+      <div class="emoji">🎉</div>
+      <h3>All Books Are Available!</h3>
+      <p>Currently, there are no books that need reservation.</p>
+      <p>All books are in stock and can be issued directly.</p>
+      <a href="/issue-book/">📤 Go to Issue Book</a>
+    </div>
+    {% endif %}
+
+    <!-- SUCCESS MESSAGE -->
+    {% if success %}
+      <div class="success">
+        <span>✅</span>
+        <span>{{ success }} The book will be automatically issued to you when it becomes available.</span>
+      </div>
+    {% endif %}
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+      <div class="error">
+        <span>❌</span>
+        <span>{{ error }}</span>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>

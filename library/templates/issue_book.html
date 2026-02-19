@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Issue Book</title>
+
+<style>
+/* ... (same CSS as before - keeping it identical) ... */
+body {
+  font-family: Arial;
+  background: #f4f6f8;
+  padding: 30px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+  margin-bottom: 20px;
+}
+
+h1 {
+  color: #1e40af;
+  margin: 0 0 5px 0;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.notified-section {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+  margin-bottom: 20px;
+  border-left: 4px solid #f59e0b;
+}
+
+.notified-section h2 {
+  color: #f59e0b;
+  margin: 0 0 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+}
+
+.notified-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.notified-card {
+  background: #fffbeb;
+  border: 1px solid #fbbf24;
+  border-radius: 6px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notified-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+}
+
+.notified-card .student-info {
+  flex: 1;
+}
+
+.notified-card .student-name {
+  font-weight: bold;
+  color: #92400e;
+  font-size: 16px;
+}
+
+.notified-card .student-roll {
+  color: #78350f;
+  font-size: 13px;
+}
+
+.notified-card .book-title {
+  color: #1e40af;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.notified-card .deadline-info {
+  background: white;
+  padding: 10px;
+  border-radius: 4px;
+  border-left: 3px solid #dc2626;
+  margin: 8px 0;
+}
+
+.notified-card .deadline-label {
+  font-size: 12px;
+  color: #64748b;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.notified-card .deadline-time {
+  font-size: 14px;
+  color: #dc2626;
+  font-weight: bold;
+  margin-top: 3px;
+}
+
+.notified-card .hours-remaining {
+  font-size: 13px;
+  color: #78350f;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.notified-card .hours-remaining.urgent {
+  color: #dc2626;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.notified-card .card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.notified-card .btn-issue {
+  flex: 1;
+  padding: 10px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.notified-card .btn-issue:hover {
+  background: #15803d;
+}
+
+.notified-card .btn-cancel {
+  padding: 10px 15px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.notified-card .btn-cancel:hover {
+  background: #b91c1c;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 20px;
+}
+
+.form-box {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+  height: fit-content;
+}
+
+.form-box h2 {
+  color: #1e40af;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+button[type="submit"]:hover {
+  background: #1d4ed8;
+}
+
+button[type="submit"]:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.records-box {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+
+.records-box h2 {
+  color: #1e40af;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-bar {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.search-bar button {
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.autocomplete-container {
+  position: relative;
+}
+
+#studentDropdown {
+  display: none;
+  position: absolute;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin-top: -10px;
+}
+
+.student-option {
+  padding: 12px 15px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s;
+}
+
+.student-option:hover {
+  background: #f1f5f9;
+}
+
+.student-option:last-child {
+  border-bottom: none;
+}
+
+.student-option-name {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.student-option-details {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+.no-results {
+  padding: 15px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.loading {
+  padding: 15px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+#selectedStudent {
+  background: #dbeafe;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  border-left: 3px solid #2563eb;
+}
+
+#selectedStudent strong {
+  color: #1e40af;
+}
+
+#selectedStudentInfo {
+  color: #1e293b;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+th {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+tr:hover {
+  background: #f9fafb;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge.issued {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge.returned {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #16a34a;
+}
+
+.badge.overdue {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.return-btn {
+  padding: 6px 12px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.return-btn:hover {
+  background: #15803d;
+}
+
+.success {
+  background: #dcfce7;
+  color: #166534;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  border-left: 4px solid #16a34a;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  border-left: 4px solid #dc2626;
+}
+
+.pagination {
+  margin-top: 20px;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.pagination a {
+  padding: 8px 12px;
+  margin: 0 5px;
+  background: #e5e7eb;
+  text-decoration: none;
+  border-radius: 4px;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.pagination a:hover {
+  background: #d1d5db;
+}
+
+.pagination span {
+  margin: 0 10px;
+  color: #64748b;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <a href="/" class="back-link">← Back to Dashboard</a>
+
+  <div class="header">
+    <h1>📚 Issue Book</h1>
+    <p class="subtitle">Manage book issues and returns</p>
+  </div>
+
+  <!-- NOTIFIED RESERVATIONS SECTION -->
+  {% if notified_reservations %}
+  <div class="notified-section">
+    <h2>
+      <span>🔔</span>
+      <span>Students Ready to Collect Reserved Books</span>
+      <span style="background: #fbbf24; color: #78350f; padding: 4px 12px; border-radius: 12px; font-size: 14px; margin-left: auto;">
+        {{ notified_reservations|length }} Pending
+      </span>
+    </h2>
+    
+    <div style="background: #fef3c7; padding: 12px; border-radius: 4px; margin-bottom: 15px; font-size: 14px; color: #92400e;">
+      ⚠️ <strong>Important:</strong> These students have been notified and have 48 hours to collect their books.
+    </div>
+
+    <div class="notified-cards">
+      {% for reservation in notified_reservations %}
+      <div class="notified-card">
+        <div class="card-header">
+          <div class="student-info">
+            <div class="student-name">{{ reservation.student.name }}</div>
+            <div class="student-roll">Roll: {{ reservation.student.roll_no }}</div>
+          </div>
+        </div>
+        
+        <div class="book-title">📖 {{ reservation.book.title }}</div>
+        
+        <div class="deadline-info">
+          <div class="deadline-label">⏰ Collection Deadline</div>
+          <div class="deadline-time">{{ reservation.collection_deadline|date:"d M Y, h:i A" }}</div>
+          {% if reservation.hours_remaining %}
+            <div class="hours-remaining {% if reservation.hours_remaining < 12 %}urgent{% endif %}">
+              ⚡ {{ reservation.hours_remaining }} hours remaining
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="card-actions">
+          <form method="post" style="flex: 1; margin: 0;">
+            {% csrf_token %}
+            <input type="hidden" name="reservation_id" value="{{ reservation.id }}">
+            <button type="submit" name="issue_notified" class="btn-issue">
+              ✅ Issue Book
+            </button>
+          </form>
+          
+          <form method="post" style="margin: 0;">
+            {% csrf_token %}
+            <input type="hidden" name="reservation_id" value="{{ reservation.id }}">
+            <button type="submit" name="cancel_notified" class="btn-cancel" 
+                    onclick="return confirm('Cancel this reservation?')">
+              ❌
+            </button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- MESSAGES -->
+  {% if success %}
+    <div class="success">✅ {{ success }}</div>
+  {% endif %}
+
+  {% if error %}
+    <div class="error">❌ {{ error }}</div>
+  {% endif %}
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- ISSUE FORM WITH AJAX AUTOCOMPLETE -->
+    <div class="form-box">
+      <h2>📤 Issue New Book</h2>
+      
+      <form method="post" id="issueForm">
+        {% csrf_token %}
+        
+        <label>🔍 Search Student (by Name or Roll No)</label>
+        <div class="autocomplete-container">
+          <input 
+            type="text" 
+            id="studentSearch" 
+            placeholder="Start typing student name or roll number..."
+            autocomplete="off"
+            required
+            style="width: 100%; padding: 12px; margin-bottom: 5px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; box-sizing: border-box;"
+          >
+          <input type="hidden" name="student" id="studentId" required>
+          
+          <!-- AJAX Autocomplete dropdown -->
+          <div id="studentDropdown"></div>
+        </div>
+        
+        <div id="selectedStudent" style="display: none;">
+          <strong>Selected:</strong> <span id="selectedStudentInfo"></span>
+        </div>
+
+        <label>Select Book</label>
+        <select name="book" required>
+          <option value="">-- Choose Book --</option>
+          {% for book in books %}
+            <option value="{{ book.id }}">
+              {{ book.title }} ({{ book.available_copies }} available)
+            </option>
+          {% endfor %}
+        </select>
+
+        <button type="submit" name="issue_book" id="submitBtn">📤 Issue Book</button>
+      </form>
+    </div>
+
+    <!-- ISSUED RECORDS -->
+    <div class="records-box">
+      <h2>
+        <span>📋</span>
+        <span>Issued Books</span>
+      </h2>
+
+      <form method="get" class="search-bar">
+        <input 
+          type="text" 
+          name="q" 
+          placeholder="Search by student name, roll no, or book title..."
+          value="{{ search }}"
+        >
+        <button type="submit">🔍 Search</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Roll No</th>
+            <th>Book</th>
+            <th>Issued On</th>
+            <th>Due/Return Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for issue in page_obj %}
+          <tr {% if issue.status == "RETURNED" %}style="background: #f0fdf4;"{% endif %}>
+            <td><strong>{{ issue.student.name }}</strong></td>
+            <td>{{ issue.student.roll_no }}</td>
+            <td>{{ issue.book.title }}</td>
+            <td>{{ issue.issued_at|date:"d M Y" }}</td>
+            <td>
+              {% if issue.status == "RETURNED" %}
+                <span style="color: #16a34a; font-weight: 600;">{{ issue.returned_at|date:"d M Y" }}</span>
+              {% else %}
+                {{ issue.due_date|date:"d M Y" }}
+              {% endif %}
+            </td>
+            <td>
+              {% if issue.status == "RETURNED" %}
+                <span class="badge returned">✓ Returned</span>
+              {% elif issue.is_overdue %}
+                <span class="badge overdue">⚠️ Overdue</span>
+              {% else %}
+                <span class="badge issued">📚 Issued</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if issue.status == "RETURNED" %}
+                <span style="color: #16a34a; font-size: 12px; font-weight: 600;">✓ Completed</span>
+              {% else %}
+                <form method="post" style="margin: 0;">
+                  {% csrf_token %}
+                  <input type="hidden" name="issue_id" value="{{ issue.id }}">
+                  <input type="hidden" name="page" value="{{ page_obj.number }}">
+                  <button type="submit" name="return_book" class="return-btn">
+                    ↩️ Return
+                  </button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 30px; color: #64748b;">
+              {% if search %}
+                No records found for "{{ search }}"
+              {% else %}
+                No books currently issued
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <!-- PAGINATION -->
+      {% if page_obj.paginator.num_pages > 1 %}
+      <div class="pagination">
+        {% if page_obj.has_previous %}
+          <a href="?q={{ search }}&page=1">⏮ First</a>
+          <a href="?q={{ search }}&page={{ page_obj.previous_page_number }}">⬅ Previous</a>
+        {% endif %}
+
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+          <a href="?q={{ search }}&page={{ page_obj.next_page_number }}">Next ➡</a>
+          <a href="?q={{ search }}&page={{ page_obj.paginator.num_pages }}">Last ⏭</a>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== AJAX STUDENT AUTOCOMPLETE ==========
+const studentSearch = document.getElementById('studentSearch');
+const studentDropdown = document.getElementById('studentDropdown');
+const studentIdInput = document.getElementById('studentId');
+const selectedStudentDiv = document.getElementById('selectedStudent');
+const selectedStudentInfo = document.getElementById('selectedStudentInfo');
+
+let debounceTimer;
+
+studentSearch.addEventListener('input', function() {
+  clearTimeout(debounceTimer);
+  const query = this.value.trim();
+  
+  // Clear selection when user types
+  studentIdInput.value = '';
+  selectedStudentDiv.style.display = 'none';
+  
+  if (query.length < 2) {
+    studentDropdown.style.display = 'none';
+    return;
+  }
+  
+  // Show loading state
+  studentDropdown.innerHTML = '<div class="loading">🔍 Searching...</div>';
+  studentDropdown.style.display = 'block';
+  
+  // Debounce API call
+  debounceTimer = setTimeout(() => {
+    fetchStudents(query);
+  }, 300);
+});
+
+async function fetchStudents(query) {
+  try {
+    const response = await fetch(`/api/search-students/?q=${encodeURIComponent(query)}`);
+    const data = await response.json();
+    
+    displayResults(data.students);
+  } catch (error) {
+    console.error('Error fetching students:', error);
+    studentDropdown.innerHTML = '<div class="no-results">❌ Error loading students</div>';
+  }
+}
+
+function displayResults(students) {
+  if (students.length === 0) {
+    studentDropdown.innerHTML = '<div class="no-results">No students found</div>';
+    studentDropdown.style.display = 'block';
+    return;
+  }
+  
+  studentDropdown.innerHTML = students.map(student => `
+    <div class="student-option" data-id="${student.id}" data-name="${student.name}" data-roll="${student.roll_no}">
+      <div class="student-option-name">${student.name}</div>
+      <div class="student-option-details">Roll: ${student.roll_no} | ${student.email}</div>
+    </div>
+  `).join('');
+  
+  studentDropdown.style.display = 'block';
+  
+  // Add click handlers
+  document.querySelectorAll('.student-option').forEach(option => {
+    option.addEventListener('click', function() {
+      selectStudent(
+        this.dataset.id, 
+        this.dataset.name, 
+        this.dataset.roll
+      );
+    });
+  });
+}
+
+function selectStudent(id, name, roll) {
+  studentIdInput.value = id;
+  studentSearch.value = name;
+  selectedStudentInfo.textContent = `${name} (${roll})`;
+  selectedStudentDiv.style.display = 'block';
+  studentDropdown.style.display = 'none';
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+  if (!studentSearch.contains(e.target) && !studentDropdown.contains(e.target)) {
+    studentDropdown.style.display = 'none';
+  }
+});
+
+// Form validation
+document.getElementById('issueForm').addEventListener('submit', function(e) {
+  if (!studentIdInput.value) {
+    e.preventDefault();
+    alert('Please select a student from the search results');
+  }
+});
+</script>
+
+</body>
+</html>

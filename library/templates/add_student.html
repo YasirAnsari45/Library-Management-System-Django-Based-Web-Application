@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Student</title>
+<style>
+body { font-family: Arial; background:#f4f6f8; padding:30px; }
+.box { background:white; padding:20px; width:400px; }
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Add Student</h2>
+
+<form method="post">
+{% csrf_token %}
+<input name="name" placeholder="Student Name" required><br><br>
+<input name="roll" placeholder="Roll No" required><br><br>
+<input name="mobile" placeholder="Mobile" required><br><br>
+<input name="email" placeholder="Email" required><br><br>
+<button>Add Student</button>
+</form>
+
+{% if msg %}<p style="color:green">{{ msg }}</p>{% endif %}
+</div>
+
+</body>
+</html>

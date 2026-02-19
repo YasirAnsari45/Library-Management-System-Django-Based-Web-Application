@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Overdue Books</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f8; padding:30px; }
+table { width:100%; border-collapse:collapse; background:white; }
+th, td { border:1px solid #ccc; padding:10px; }
+th { background:#eee; }
+.overdue { color:red; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<h2>Overdue Books (Not Returned)</h2>
+
+<table>
+<tr>
+    <th>Student</th>
+    <th>Book</th>
+    <th>Issued On</th>
+    <th>Due Date</th>
+    <th>Status</th>
+</tr>
+
+{% for issue in overdue_list %}
+<tr>
+    <td>{{ issue.student_name }}</td>
+    <td>{{ issue.book.title }}</td>
+    <td>{{ issue.issued_at }}</td>
+    <td class="overdue">{{ issue.due_date }}</td>
+    <td class="overdue">OVERDUE</td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">No overdue books 🎉</td>
+</tr>
+{% endfor %}
+</table>
+
+<script>
+console.log("Overdue page loaded");
+</script>
+
+</body>
+</html>

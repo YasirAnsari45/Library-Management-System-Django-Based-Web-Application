@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>All Books</title>
+
+<style>
+body {
+  font-family: Arial;
+  background:#f4f6f8;
+  padding:30px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  background:white;
+}
+
+th, td {
+  padding:10px;
+  border-bottom:1px solid #ddd;
+  text-align:left;
+}
+
+th {
+  background:#f1f5f9;
+}
+
+a.btn {
+  background:#2563eb;
+  color:white;
+  padding:6px 10px;
+  text-decoration:none;
+  border-radius:4px;
+  font-size:13px;
+}
+
+a.btn:hover {
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<h2>📚 All Library Books</h2>
+
+<table>
+<tr>
+  <th>Book Name</th>
+  <th>Author</th>
+  <th>Category</th>
+  <th>Total Copies</th>
+  <th>Available</th>
+  <th>Action</th>
+</tr>
+
+{% for book in books %}
+<tr>
+  <td>{{ book.title }}</td>
+  <td>{{ book.author.name }}</td>
+  <td>{{ book.category.name }}</td>
+  <td>{{ book.total_copies }}</td>
+  <td>{{ book.available_copies }}</td>
+  <td>
+    <a class="btn" href="/update-book/{{ book.id }}/">
+      ➕ Add Copies
+    </a>
+  </td>
+</tr>
+{% empty %}
+<tr>
+  <td colspan="6">No books found</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>

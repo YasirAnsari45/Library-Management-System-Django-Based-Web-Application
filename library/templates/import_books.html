@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Import Books</title>
+</head>
+<body>
+
+<h2>Import Books from Excel</h2>
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <input type="file" name="excel_file" required>
+  <br><br>
+  <button type="submit">Upload</button>
+</form>
+
+</body>
+</html>

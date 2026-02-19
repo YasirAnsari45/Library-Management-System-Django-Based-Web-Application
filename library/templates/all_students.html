@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>All Students</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f8;
+  padding: 30px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.1);
+  border-radius: 8px;
+}
+
+h1 {
+  color: #1e40af;
+  margin-bottom: 10px;
+}
+
+.stats {
+  background: #eff6ff;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #1e40af;
+}
+
+.search-box {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.search-box button {
+  padding: 10px 25px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.search-box button:hover {
+  background: #1d4ed8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+tr:hover {
+  background: #f9fafb;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: #64748b;
+  font-size: 16px;
+}
+
+/* Pagination */
+.pagination {
+  margin-top: 25px;
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.pagination a {
+  padding: 8px 14px;
+  margin: 0 5px;
+  background: #e5e7eb;
+  text-decoration: none;
+  border-radius: 4px;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.pagination a:hover {
+  background: #d1d5db;
+}
+
+.pagination span {
+  margin: 0 15px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <a href="/" class="back-link">← Back to Dashboard</a>
+  
+  <h1>👥 All Registered Students</h1>
+  
+  <div class="stats">
+    📊 Total Students: <strong>{{ total_students }}</strong>
+  </div>
+
+  <!-- SEARCH BOX -->
+  <form method="get" class="search-box">
+    <input
+      type="text"
+      name="q"
+      placeholder="Search by name, roll number, email or mobile..."
+      value="{{ search }}"
+    >
+    <button type="submit">🔍 Search</button>
+  </form>
+
+  <!-- STUDENTS TABLE -->
+  <table>
+    <thead>
+      <tr>
+        <th>Student ID</th>
+        <th>Name</th>
+        <th>Roll Number</th>
+        <th>Email</th>
+        <th>Mobile</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in page_obj %}
+      <tr>
+        <td><strong>{{ student.id }}</strong></td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.roll_no }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.mobile }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" class="no-data">
+          {% if search %}
+            No students found matching "{{ search }}"
+          {% else %}
+            No students registered yet
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- PAGINATION -->
+  {% if page_obj.paginator.num_pages > 1 %}
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="?q={{ search }}&page=1">⏮ First</a>
+      <a href="?q={{ search }}&page={{ page_obj.previous_page_number }}">⬅ Previous</a>
+    {% endif %}
+
+    <span>
+      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+      <a href="?q={{ search }}&page={{ page_obj.next_page_number }}">Next ➡</a>
+      <a href="?q={{ search }}&page={{ page_obj.paginator.num_pages }}">Last ⏭</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+</div>
+
+</body>
+</html>
