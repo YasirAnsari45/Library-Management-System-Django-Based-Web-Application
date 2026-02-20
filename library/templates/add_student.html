@@ -1,27 +1,151 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Add Student</title>
+<title>Add Student – Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body { font-family: Arial; background:#f4f6f8; padding:30px; }
-.box { background:white; padding:20px; width:400px; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Sora', sans-serif;
+  background: #0f1419;
+  color: #e2e8f0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+.wrapper { width: 100%; max-width: 500px; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0aec0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 25px;
+  padding: 8px 16px;
+  background: #1a1f2e;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.back-link:hover { background: #252d3d; color: #fff; border-color: #667eea; }
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #f7fafc;
+  margin-bottom: 25px;
+}
+.card {
+  background: linear-gradient(135deg, #1a1f2e, #252d3d);
+  border: 1px solid #2d3748;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f7fafc;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #2d3748;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 7px;
+  margin-top: 18px;
+}
+label:first-of-type { margin-top: 0; }
+input {
+  width: 100%;
+  padding: 12px 14px;
+  background: #0f1419;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-family: 'Sora', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+}
+input::placeholder { color: #4a5568; }
+.submit-btn {
+  width: 100%;
+  margin-top: 24px;
+  padding: 13px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+.msg {
+  margin-top: 18px;
+  padding: 13px 15px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.3);
+  color: #10b981;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.field-hint {
+  font-size: 11px;
+  color: #718096;
+  margin-top: 5px;
+}
 </style>
 </head>
 <body>
 
-<div class="box">
-<h2>Add Student</h2>
+<div class="wrapper">
+  <a href="/" class="back-link">← Back to Dashboard</a>
+  <h1>👤 Add Student</h1>
 
-<form method="post">
-{% csrf_token %}
-<input name="name" placeholder="Student Name" required><br><br>
-<input name="roll" placeholder="Roll No" required><br><br>
-<input name="mobile" placeholder="Mobile" required><br><br>
-<input name="email" placeholder="Email" required><br><br>
-<button>Add Student</button>
-</form>
+  <div class="card">
+    <h2>➕ Register New Student</h2>
+    <form method="post">
+      {% csrf_token %}
 
-{% if msg %}<p style="color:green">{{ msg }}</p>{% endif %}
+      <label>Student Name</label>
+      <input type="text" name="name" placeholder="Full name" required>
+
+      <label>Roll Number</label>
+      <input type="text" name="roll" placeholder="e.g. 2024CS001" required>
+
+      <label>Mobile Number</label>
+      <input type="text" name="mobile" placeholder="10-digit mobile number" required>
+
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="student@email.com" required>
+      <p class="field-hint">A welcome email will be sent to this address</p>
+
+      <button type="submit" class="submit-btn">✅ Register Student</button>
+    </form>
+
+    {% if msg %}
+      <div class="msg">✅ {{ msg }}</div>
+    {% endif %}
+  </div>
 </div>
 
 </body>

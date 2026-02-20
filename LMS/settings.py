@@ -129,3 +129,7 @@ EMAIL_HOST_PASSWORD = 'nkab ongz jpip mcbl'
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
 
+ADMIN_USERNAME = 'admin'
+ADMIN_PASSWORD = 'admin123'
+SESSION_COOKIE_AGE = 3600
+

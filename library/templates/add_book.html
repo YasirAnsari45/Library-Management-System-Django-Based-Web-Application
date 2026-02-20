@@ -1,96 +1,223 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Add Book</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            background: #f2f4f6;
-            padding: 30px;
-        }
-        .box {
-            background: white;
-            padding: 20px;
-            width: 450px;
-            margin-bottom: 30px;
-        }
-        input {
-            width: 95%;
-            padding: 8px;
-            margin: 6px 0;
-        }
-        button {
-            padding: 10px 20px;
-            background: #2c3e50;
-            color: white;
-            border: none;
-        }
-        table {
-            background: white;
-            width: 100%;
-            border-collapse: collapse;
-        }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 8px;
-        }
-        .msg {
-            color: green;
-            font-weight: bold;
-        }
-    </style>
+<title>Add Book – Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Sora', sans-serif;
+  background: #0f1419;
+  color: #e2e8f0;
+  min-height: 100vh;
+  padding: 30px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0aec0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 25px;
+  padding: 8px 16px;
+  background: #1a1f2e;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.back-link:hover { background: #252d3d; color: #fff; border-color: #667eea; }
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #f7fafc;
+  margin-bottom: 25px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 25px;
+  max-width: 1400px;
+}
+.card {
+  background: linear-gradient(135deg, #1a1f2e, #252d3d);
+  border: 1px solid #2d3748;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f7fafc;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #2d3748;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 7px;
+  margin-top: 16px;
+}
+label:first-of-type { margin-top: 0; }
+input[type="text"], input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  background: #0f1419;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-family: 'Sora', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+}
+input::placeholder { color: #4a5568; }
+.submit-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+.msg {
+  margin-top: 16px;
+  padding: 12px 15px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.3);
+  color: #10b981;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+/* Table */
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  background: rgba(45,55,72,0.5);
+  border-bottom: 1px solid #2d3748;
+}
+td {
+  padding: 13px 14px;
+  font-size: 14px;
+  color: #e2e8f0;
+  border-bottom: 1px solid #1a1f2e;
+}
+tr:hover td { background: rgba(102,126,234,0.05); }
+.available-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.available-badge.ok { background: rgba(16,185,129,0.15); color: #10b981; }
+.available-badge.low { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.available-badge.zero { background: rgba(239,68,68,0.15); color: #ef4444; }
+.no-data { text-align: center; padding: 40px; color: #718096; }
+</style>
 </head>
 <body>
 
-<div class="box">
-    <h2>Add Book</h2>
+<a href="/" class="back-link">← Back to Dashboard</a>
+<h1>📖 Add Book</h1>
 
+<div class="layout">
+
+  <!-- FORM -->
+  <div class="card">
+    <h2>➕ Add New Book</h2>
     <form method="post" onsubmit="return validateForm()">
-        {% csrf_token %}
-        <input type="text" name="title" placeholder="Book Title">
-        <input type="text" name="isbn" placeholder="ISBN Number">
-        <input type="text" name="author" placeholder="Author Name">
-        <input type="text" name="category" placeholder="Category">
-        <input type="number" name="total" placeholder="Total Copies">
-        <button type="submit">Add Book</button>
-    </form>
+      {% csrf_token %}
+      <label>Book Title</label>
+      <input type="text" name="title" placeholder="Enter book title" required>
 
+      <label>ISBN Number</label>
+      <input type="text" name="isbn" placeholder="e.g. 978-3-16-148410-0" required>
+
+      <label>Author Name</label>
+      <input type="text" name="author" placeholder="Enter author name" required>
+
+      <label>Category</label>
+      <input type="text" name="category" placeholder="e.g. Science, Fiction..." required>
+
+      <label>Total Copies</label>
+      <input type="number" name="total" placeholder="Number of copies" min="1" required>
+
+      <button type="submit" class="submit-btn">📚 Add Book</button>
+    </form>
     {% if message %}
-        <p class="msg">{{ message }}</p>
+      <div class="msg">✅ {{ message }}</div>
     {% endif %}
+  </div>
+
+  <!-- TABLE -->
+  <div class="card">
+    <h2>📚 All Books ({{ books|length }})</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Category</th>
+          <th>Total</th>
+          <th>Available</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for book in books %}
+        <tr>
+          <td><strong>{{ book.title }}</strong></td>
+          <td>{{ book.author.name }}</td>
+          <td>{{ book.category.name }}</td>
+          <td>{{ book.total_copies }}</td>
+          <td>
+            {% if book.available_copies == 0 %}
+              <span class="available-badge zero">Out of Stock</span>
+            {% elif book.available_copies <= 2 %}
+              <span class="available-badge low">{{ book.available_copies }} left</span>
+            {% else %}
+              <span class="available-badge ok">{{ book.available_copies }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="no-data">No books added yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
 </div>
 
-<h2>Available Books</h2>
-
-<table>
-    <tr>
-        <th>ID</th>
-        <th>Title</th>
-        <th>ISBN</th>
-        <th>Author</th>
-        <th>Category</th>
-        <th>Available</th>
-    </tr>
-
-    {% for book in books %}
-    <tr>
-        <td>{{ book.id }}</td>
-        <td>{{ book.title }}</td>
-        <td>{{ book.isbn }}</td>
-        <td>{{ book.author.name }}</td>
-        <td>{{ book.category.name }}</td>
-        <td>{{ book.available_copies }}</td>
-    </tr>
-    {% endfor %}
-</table>
-
 <script>
-function validateForm() {
-    alert("Submitting book details");
-    return true;
-}
+function validateForm() { return true; }
 </script>
-
 </body>
 </html>

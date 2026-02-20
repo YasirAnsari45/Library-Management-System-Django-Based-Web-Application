@@ -1,174 +1,162 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>All Students</title>
-
+<title>All Students – Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: Arial;
-  background: #f4f6f8;
+  font-family: 'Sora', sans-serif;
+  background: #0f1419;
+  color: #e2e8f0;
+  min-height: 100vh;
   padding: 30px;
 }
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  background: white;
-  padding: 30px;
-  box-shadow: 0 2px 6px rgba(0,0,0,.1);
-  border-radius: 8px;
-}
-
-h1 {
-  color: #1e40af;
-  margin-bottom: 10px;
-}
-
-.stats {
-  background: #eff6ff;
-  padding: 15px;
-  border-radius: 6px;
-  margin-bottom: 20px;
-  font-size: 16px;
-  color: #1e40af;
-}
-
-.search-box {
-  margin-bottom: 20px;
-  display: flex;
-  gap: 10px;
-}
-
-.search-box input {
-  flex: 1;
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 4px;
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a0aec0;
+  text-decoration: none;
   font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 25px;
+  padding: 8px 16px;
+  background: #1a1f2e;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+  transition: all 0.2s;
 }
-
-.search-box button {
-  padding: 10px 25px;
-  background: #2563eb;
+.back-link:hover { background: #252d3d; color: #fff; border-color: #667eea; }
+h1 { font-size: 28px; font-weight: 700; color: #f7fafc; margin-bottom: 25px; }
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, rgba(102,126,234,0.15), rgba(118,75,162,0.15));
+  border: 1px solid rgba(102,126,234,0.3);
+  border-radius: 30px;
+  font-size: 14px;
+  color: #a0aec0;
+  margin-bottom: 22px;
+}
+.stat-pill strong { color: #667eea; font-size: 18px; }
+.card {
+  background: linear-gradient(135deg, #1a1f2e, #252d3d);
+  border: 1px solid #2d3748;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  max-width: 1400px;
+}
+.search-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.search-row input {
+  flex: 1;
+  padding: 11px 16px;
+  background: #0f1419;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-family: 'Sora', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-row input:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.15); }
+.search-row input::placeholder { color: #4a5568; }
+.search-row button {
+  padding: 11px 22px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
   color: white;
   border: none;
-  border-radius: 4px;
-  cursor: pointer;
+  border-radius: 8px;
   font-size: 14px;
-}
-
-.search-box button:hover {
-  background: #1d4ed8;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-}
-
-th, td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-th {
-  background: #f1f5f9;
-  color: #1e293b;
   font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
 }
-
-tr:hover {
-  background: #f9fafb;
+.search-row button:hover { transform: translateY(-1px); }
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-bottom: 2px solid #2d3748;
 }
-
-.badge {
+td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #e2e8f0;
+  border-bottom: 1px solid rgba(45,55,72,0.6);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(102,126,234,0.04); }
+td strong { color: #f7fafc; }
+.id-badge {
   display: inline-block;
-  padding: 4px 10px;
-  background: #dcfce7;
-  color: #166534;
-  border-radius: 12px;
+  padding: 3px 10px;
+  background: rgba(102,126,234,0.15);
+  color: #667eea;
+  border-radius: 6px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
+  font-family: monospace;
 }
-
-.no-data {
-  text-align: center;
-  padding: 40px;
-  color: #64748b;
-  font-size: 16px;
-}
-
-/* Pagination */
+.no-data { text-align: center; padding: 60px; color: #718096; font-size: 15px; }
 .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   margin-top: 25px;
-  text-align: center;
   padding-top: 20px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #2d3748;
 }
-
 .pagination a {
   padding: 8px 14px;
-  margin: 0 5px;
-  background: #e5e7eb;
+  background: #1a1f2e;
+  border: 1px solid #2d3748;
   text-decoration: none;
-  border-radius: 4px;
-  color: #1e293b;
-  font-size: 14px;
+  border-radius: 6px;
+  color: #a0aec0;
+  font-size: 13px;
+  transition: all 0.2s;
 }
-
-.pagination a:hover {
-  background: #d1d5db;
-}
-
-.pagination span {
-  margin: 0 15px;
-  color: #64748b;
-  font-size: 14px;
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: 20px;
-  color: #2563eb;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
+.pagination a:hover { background: #252d3d; color: #fff; border-color: #667eea; }
+.pagination span { color: #718096; font-size: 13px; padding: 0 10px; }
 </style>
 </head>
-
 <body>
 
-<div class="container">
-  <a href="/" class="back-link">← Back to Dashboard</a>
-  
-  <h1>👥 All Registered Students</h1>
-  
-  <div class="stats">
-    📊 Total Students: <strong>{{ total_students }}</strong>
-  </div>
+<a href="/" class="back-link">← Back to Dashboard</a>
+<h1>👥 All Students</h1>
 
-  <!-- SEARCH BOX -->
-  <form method="get" class="search-box">
-    <input
-      type="text"
-      name="q"
-      placeholder="Search by name, roll number, email or mobile..."
-      value="{{ search }}"
-    >
+<div class="stat-pill">
+  Total Registered: <strong>{{ total_students }}</strong>
+</div>
+
+<div class="card">
+  <!-- Search -->
+  <form method="get" class="search-row">
+    <input type="text" name="q" placeholder="Search by name, roll no, email or mobile..." value="{{ search }}">
     <button type="submit">🔍 Search</button>
   </form>
 
-  <!-- STUDENTS TABLE -->
   <table>
     <thead>
       <tr>
-        <th>Student ID</th>
+        <th>ID</th>
         <th>Name</th>
         <th>Roll Number</th>
         <th>Email</th>
@@ -178,45 +166,35 @@ tr:hover {
     <tbody>
       {% for student in page_obj %}
       <tr>
-        <td><strong>{{ student.id }}</strong></td>
-        <td>{{ student.name }}</td>
+        <td><span class="id-badge">#{{ student.id }}</span></td>
+        <td><strong>{{ student.name }}</strong></td>
         <td>{{ student.roll_no }}</td>
         <td>{{ student.email }}</td>
         <td>{{ student.mobile }}</td>
       </tr>
       {% empty %}
       <tr>
-        <td colspan="6" class="no-data">
-          {% if search %}
-            No students found matching "{{ search }}"
-          {% else %}
-            No students registered yet
-          {% endif %}
+        <td colspan="5" class="no-data">
+          {% if search %}No students found for "{{ search }}"{% else %}No students registered yet{% endif %}
         </td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
 
-  <!-- PAGINATION -->
   {% if page_obj.paginator.num_pages > 1 %}
   <div class="pagination">
     {% if page_obj.has_previous %}
       <a href="?q={{ search }}&page=1">⏮ First</a>
-      <a href="?q={{ search }}&page={{ page_obj.previous_page_number }}">⬅ Previous</a>
+      <a href="?q={{ search }}&page={{ page_obj.previous_page_number }}">← Prev</a>
     {% endif %}
-
-    <span>
-      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-    </span>
-
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
     {% if page_obj.has_next %}
-      <a href="?q={{ search }}&page={{ page_obj.next_page_number }}">Next ➡</a>
+      <a href="?q={{ search }}&page={{ page_obj.next_page_number }}">Next →</a>
       <a href="?q={{ search }}&page={{ page_obj.paginator.num_pages }}">Last ⏭</a>
     {% endif %}
   </div>
   {% endif %}
-
 </div>
 
 </body>

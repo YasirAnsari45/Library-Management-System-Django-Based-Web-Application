@@ -11,7 +11,6 @@ body {
   color: #e2e8f0;
 }
 
-/* Layout */
 .wrapper {
   display: flex;
   min-height: 100vh;
@@ -29,15 +28,13 @@ body {
   position: sticky;
   top: 0;
   border-right: 1px solid #2d3748;
+  display: flex;
+  flex-direction: column;
 }
 
 .sidebar.closed {
   width: 60px;
   padding: 20px 10px;
-}
-
-.sidebar.closed div[style*="margin: 15px"] {
-  display: none;
 }
 
 .sidebar-header {
@@ -56,9 +53,7 @@ body {
   color: #f7fafc;
 }
 
-.sidebar.closed h2 span {
-  display: none;
-}
+.sidebar.closed h2 span { display: none; }
 
 .sidebar a {
   display: flex;
@@ -75,9 +70,7 @@ body {
   font-weight: 500;
 }
 
-.sidebar.closed a span {
-  display: none;
-}
+.sidebar.closed a span:last-child { display: none; }
 
 .sidebar a:hover {
   background: #2d3748;
@@ -91,6 +84,33 @@ body {
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
+.sidebar a.logout-btn {
+  color: #ef4444;
+  margin-top: auto;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.sidebar a.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+  transform: translateX(3px);
+}
+
+.sidebar-nav { flex: 1; }
+
+.sidebar-section {
+  margin: 15px 0 4px;
+  padding: 0 10px;
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar.closed .sidebar-section { display: none; }
+
 /* Toggle button */
 .toggle-btn {
   background: none;
@@ -101,10 +121,7 @@ body {
   padding: 5px;
   transition: 0.2s;
 }
-
-.toggle-btn:hover {
-  color: #ffffff;
-}
+.toggle-btn:hover { color: #ffffff; }
 
 /* Content */
 .content {
@@ -121,7 +138,7 @@ body {
   font-weight: 700;
 }
 
-/* Stats Cards Grid */
+/* Stats Grid */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -147,10 +164,8 @@ body {
 .stat-card::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
   background: linear-gradient(90deg, var(--card-color-start), var(--card-color-end));
 }
 
@@ -192,45 +207,12 @@ body {
 }
 
 /* Color schemes */
-.stat-card.books {
-  --card-color-start: #3b82f6;
-  --card-color-end: #2563eb;
-}
-
-.stat-card.issued {
-  --card-color-start: #8b5cf6;
-  --card-color-end: #7c3aed;
-}
-
-.stat-card.records {
-  --card-color-start: #06b6d4;
-  --card-color-end: #0891b2;
-}
-
-.stat-card.overdue {
-  --card-color-start: #ef4444;
-  --card-color-end: #dc2626;
-}
-
-.stat-card.reserved {
-  --card-color-start: #f59e0b;
-  --card-color-end: #d97706;
-}
-
-.stat-card.notified {
-  --card-color-start: #10b981;
-  --card-color-end: #059669;
-}
-
-.stat-card.students {
-  --card-color-start: #6366f1;
-  --card-color-end: #4f46e5;
-}
-
-.stat-card.fine {
-  --card-color-start: #ec4899;
-  --card-color-end: #db2777;
-}
+.stat-card.books   { --card-color-start: #3b82f6; --card-color-end: #2563eb; }
+.stat-card.issued  { --card-color-start: #8b5cf6; --card-color-end: #7c3aed; }
+.stat-card.records { --card-color-start: #06b6d4; --card-color-end: #0891b2; }
+.stat-card.overdue { --card-color-start: #ef4444; --card-color-end: #dc2626; }
+.stat-card.students{ --card-color-start: #6366f1; --card-color-end: #4f46e5; }
+.stat-card.fine    { --card-color-start: #ec4899; --card-color-end: #db2777; }
 
 /* Quick Actions */
 .quick-actions {
@@ -275,40 +257,16 @@ body {
   box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
 }
 
-/* Section Headers in Sidebar */
-.sidebar div[style*="margin: 15px"] div {
-  color: #718096 !important;
-  font-size: 11px !important;
-  text-transform: uppercase !important;
-  font-weight: 700 !important;
-  letter-spacing: 1px !important;
-}
-
-/* Responsive */
 @media (max-width: 768px) {
-  .sidebar {
-    width: 60px;
-    padding: 20px 10px;
-  }
-  
-  .sidebar h2 span,
-  .sidebar a span {
-    display: none;
-  }
-  
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .content {
-    padding: 20px;
-  }
+  .sidebar { width: 60px; padding: 20px 10px; }
+  .sidebar h2 span, .sidebar a span:last-child { display: none; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .content { padding: 20px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="wrapper">
 
   <!-- SIDEBAR -->
@@ -318,77 +276,44 @@ body {
       <h2><span>📚 Library</span></h2>
     </div>
 
-    <a href="/" class="{% if request.path == '/' %}active{% endif %}">
-      <span>🏠</span> <span>Dashboard</span>
-    </a>
-    
-    <div style="margin: 15px 0; padding: 0 10px;">
-      <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
-        <span>Operations</span>
-      </div>
+    <div class="sidebar-nav">
+      <a href="/" class="{% if request.path == '/' %}active{% endif %}">
+        <span>🏠</span> <span>Dashboard</span>
+      </a>
+
+      <div class="sidebar-section">Operations</div>
+      <a href="/issue-book/"><span>📤</span> <span>Issue / Return</span></a>
+      <a href="/reserve-book/"><span>📚</span> <span>Reserve Book</span></a>
+
+      <div class="sidebar-section">Management</div>
+      <a href="/books/"><span>📖</span> <span>All Books</span></a>
+      <a href="/all-students/"><span>👥</span> <span>All Students</span></a>
+      <a href="/overdue-books/"><span>⚠️</span> <span>Overdue</span></a>
+
+      <div class="sidebar-section">Add New</div>
+      <a href="/add-student/"><span>➕</span> <span>Add Student</span></a>
+      <a href="/add-book/"><span>➕</span> <span>Add Book</span></a>
+
+      <div class="sidebar-section">Tools</div>
+      <a href="/student-history/"><span>🔍</span> <span>Search History</span></a>
+      <a href="/import-books/"><span>📥</span> <span>Import Data</span></a>
+      <a href="/admin/"><span>⚙️</span> <span>Admin Panel</span></a>
     </div>
-    
-    <a href="/issue-book/">
-      <span>📤</span> <span>Issue / Return</span>
-    </a>
-    <a href="/reserve-book/">
-      <span>📚</span> <span>Reserve Book</span>
-    </a>
-    
-    <div style="margin: 15px 0; padding: 0 10px;">
-      <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
-        <span>Management</span>
-      </div>
+
+    <!-- LOGOUT at bottom -->
+    <div style="border-top: 1px solid #2d3748; padding-top: 15px; margin-top: 15px;">
+      <a href="/logout/" class="logout-btn">
+        <span>🚪</span> <span>Logout</span>
+      </a>
     </div>
-    
-    <a href="/books/">
-      <span>📖</span> <span>All Books</span>
-    </a>
-    <a href="/all-students/">
-      <span>👥</span> <span>All Students</span>
-    </a>
-    <a href="/overdue-books/">
-      <span>⚠️</span> <span>Overdue</span>
-    </a>
-    
-    <div style="margin: 15px 0; padding: 0 10px;">
-      <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
-        <span>Add New</span>
-      </div>
-    </div>
-    
-    <a href="/add-student/">
-      <span>➕</span> <span>Add Student</span>
-    </a>
-    <a href="/add-book/">
-      <span>➕</span> <span>Add Book</span>
-    </a>
-    
-    <div style="margin: 15px 0; padding: 0 10px;">
-      <div style="color: #64748b; font-size: 11px; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;">
-        <span>Tools</span>
-      </div>
-    </div>
-    
-    <a href="/student-history/">
-      <span>🔍</span> <span>Search History</span>
-    </a>
-    <a href="/import-books/">
-      <span>📥</span> <span>Import Data</span>
-    </a>
-    <a href="/admin/">
-      <span>⚙️</span> <span>Admin Panel</span>
-    </a>
   </div>
 
   <!-- CONTENT -->
   <div class="content">
     <h1>📊 Library Dashboard</h1>
 
-    <!-- STATS GRID -->
     <div class="stats-grid">
 
-      <!-- TOTAL BOOKS -->
       <a href="/books/" class="stat-card books">
         <div class="icon">📚</div>
         <div class="value">{{ total_books }}</div>
@@ -398,7 +323,6 @@ body {
         {% endif %}
       </a>
 
-      <!-- ISSUED BOOKS -->
       <a href="/issue-book/" class="stat-card issued">
         <div class="icon">📖</div>
         <div class="value">{{ issued_books }}</div>
@@ -408,7 +332,6 @@ body {
         {% endif %}
       </a>
 
-      <!-- ISSUED RECORDS -->
       <a href="/issued-records/" class="stat-card records">
         <div class="icon">📋</div>
         <div class="value">{{ issued_records }}</div>
@@ -418,7 +341,6 @@ body {
         {% endif %}
       </a>
 
-      <!-- OVERDUE BOOKS -->
       <a href="/overdue-books/" class="stat-card overdue">
         <div class="icon">⚠️</div>
         <div class="value">{{ overdue_books }}</div>
@@ -430,7 +352,6 @@ body {
         {% endif %}
       </a>
 
-      <!-- TOTAL STUDENTS -->
       <a href="/all-students/" class="stat-card students">
         <div class="icon">👥</div>
         <div class="value">{{ total_students }}</div>
@@ -440,7 +361,7 @@ body {
         {% endif %}
       </a>
 
-      <!-- TOTAL FINE -->
+      <!-- FINE CARD – Total Amount -->
       <div class="stat-card fine">
         <div class="icon">₹</div>
         <div class="value">{{ total_fine }}</div>
@@ -458,18 +379,10 @@ body {
     <div class="quick-actions">
       <h3>⚡ Quick Actions</h3>
       <div class="action-buttons">
-        <a href="/issue-book/" class="action-btn">
-          <span>📤</span> Issue / Return Book
-        </a>
-        <a href="/add-student/" class="action-btn">
-          <span>➕</span> Register Student
-        </a>
-        <a href="/add-book/" class="action-btn">
-          <span>📖</span> Add New Book
-        </a>
-        <a href="/reserve-book/" class="action-btn">
-          <span>📚</span> Reserve Book
-        </a>
+        <a href="/issue-book/" class="action-btn"><span>📤</span> Issue / Return Book</a>
+        <a href="/add-student/" class="action-btn"><span>➕</span> Register Student</a>
+        <a href="/add-book/" class="action-btn"><span>📖</span> Add New Book</a>
+        <a href="/reserve-book/" class="action-btn"><span>📚</span> Reserve Book</a>
       </div>
     </div>
 
@@ -481,6 +394,5 @@ function toggleSidebar() {
   document.getElementById("sidebar").classList.toggle("closed");
 }
 </script>
-
 </body>
 </html>

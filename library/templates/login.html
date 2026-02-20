@@ -1,129 +1,138 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Login - Library Management</title>
-<style>
-body {
-  font-family: Arial;
-  background: #f4f6f8;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  margin: 0;
-}
-
-.login-box {
-  background: white;
-  padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-  width: 100%;
-  max-width: 400px;
-}
-
-.login-box h2 {
-  text-align: center;
-  color: #1e40af;
-  margin-bottom: 30px;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
-  color: #333;
-  font-weight: 600;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 14px;
-  box-sizing: border-box;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: #2563eb;
-}
-
-.login-btn {
-  width: 100%;
-  padding: 12px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.login-btn:hover {
-  background: #1d4ed8;
-}
-
-.error {
-  background: #fee2e2;
-  color: #991b1b;
-  padding: 10px;
-  border-radius: 5px;
-  margin-bottom: 20px;
-  border-left: 4px solid #dc2626;
-}
-
-.success {
-  background: #dcfce7;
-  color: #166534;
-  padding: 10px;
-  border-radius: 5px;
-  margin-bottom: 20px;
-  border-left: 4px solid #16a34a;
-}
-
-.logo {
-  text-align: center;
-  font-size: 50px;
-  margin-bottom: 20px;
-}
-</style>
+  <title>Library – Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f1419;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .login-wrapper {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+    }
+    .login-box {
+      background: linear-gradient(135deg, #1a1f2e 0%, #252d3d 100%);
+      border: 1px solid #2d3748;
+      border-radius: 16px;
+      padding: 45px 40px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .logo div {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+    .logo h2 {
+      color: #f7fafc;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .logo p {
+      color: #718096;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid #2d3748;
+      margin: 20px 0;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      color: #a0aec0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 16px;
+      background: #0f1419;
+      border: 1px solid #2d3748;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 14px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+    .error-msg {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #ef4444;
+      font-size: 13px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+  </style>
 </head>
 <body>
-
-<div class="login-box">
-  <div class="logo">📚</div>
-  <h2>Library Management System</h2>
-  
-  {% if messages %}
-    {% for message in messages %}
-      <div class="{% if message.tags == 'error' %}error{% else %}success{% endif %}">
-        {{ message }}
+  <div class="login-wrapper">
+    <div class="login-box">
+      <div class="logo">
+        <div>📚</div>
+        <h2>Library Management</h2>
+        <p>Admin Portal – Please sign in</p>
       </div>
-    {% endfor %}
-  {% endif %}
+      <hr class="divider">
 
-  <form method="POST">
-    {% csrf_token %}
-    
-    <div class="form-group">
-      <label>Username</label>
-      <input type="text" name="username" required autofocus>
+      {% if error %}
+        <div class="error-msg">❌ {{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="Enter username" autofocus>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Enter password">
+        </div>
+        <button type="submit" class="login-btn">🔐 Login</button>
+      </form>
     </div>
-
-    <div class="form-group">
-      <label>Password</label>
-      <input type="password" name="password" required>
-    </div>
-
-    <button type="submit" class="login-btn">Login</button>
-  </form>
-</div>
-
+  </div>
 </body>
 </html>

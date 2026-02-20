@@ -1,334 +1,85 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Reserved Books</title>
-
+<title>Reserved Books – Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body {
-  font-family: Arial;
-  background: #f4f6f8;
-  padding: 30px;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  background: white;
-  padding: 30px;
-  box-shadow: 0 2px 6px rgba(0,0,0,.1);
-  border-radius: 8px;
-}
-
-h1 {
-  color: #1e40af;
-  margin-bottom: 10px;
-}
-
-.stats-row {
-  display: flex;
-  gap: 12px;
-  margin: 20px 0;
-  flex-wrap: wrap;
-}
-
-.stat-card {
-  flex: 1;
-  min-width: 180px;
-  padding: 15px;
-  border-radius: 6px;
-  text-align: center;
-}
-
-.stat-card.waiting {
-  background: #fef3c7;
-  border-left: 4px solid #f59e0b;
-}
-
-.stat-card.notified {
-  background: #dbeafe;
-  border-left: 4px solid #3b82f6;
-}
-
-.stat-card.fulfilled {
-  background: #dcfce7;
-  border-left: 4px solid #16a34a;
-}
-
-.stat-card.cancelled {
-  background: #fee2e2;
-  border-left: 4px solid #dc2626;
-}
-
-.stat-card.expired {
-  background: #f3f4f6;
-  border-left: 4px solid #6b7280;
-}
-
-.stat-card h3 {
-  margin: 0;
-  font-size: 13px;
-  color: #64748b;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.stat-card .count {
-  font-size: 28px;
-  font-weight: bold;
-  margin-top: 5px;
-}
-
-.stat-card.waiting .count { color: #f59e0b; }
-.stat-card.notified .count { color: #3b82f6; }
-.stat-card.fulfilled .count { color: #16a34a; }
-.stat-card.cancelled .count { color: #dc2626; }
-.stat-card.expired .count { color: #6b7280; }
-
-.controls {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.search-box {
-  flex: 1;
-  min-width: 250px;
-  display: flex;
-  gap: 10px;
-}
-
-.search-box input {
-  flex: 1;
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 4px;
-  font-size: 14px;
-}
-
-.filter-group {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.filter-group label {
-  font-weight: 600;
-  color: #1e293b;
-  font-size: 14px;
-}
-
-select {
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 4px;
-  font-size: 14px;
-  background: white;
-}
-
-button {
-  padding: 10px 20px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-button:hover {
-  background: #1d4ed8;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-}
-
-th, td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #e5e7eb;
-  font-size: 14px;
-}
-
-th {
-  background: #f1f5f9;
-  color: #1e293b;
-  font-weight: 600;
-}
-
-tr:hover {
-  background: #f9fafb;
-}
-
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.badge.waiting {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-.badge.notified {
-  background: #dbeafe;
-  color: #1e40af;
-}
-
-.badge.fulfilled {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.badge.cancelled {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.badge.expired {
-  background: #f3f4f6;
-  color: #374151;
-}
-
-.no-data {
-  text-align: center;
-  padding: 40px;
-  color: #64748b;
-  font-size: 16px;
-}
-
-.pagination {
-  margin-top: 25px;
-  text-align: center;
-  padding-top: 20px;
-  border-top: 1px solid #e5e7eb;
-}
-
-.pagination a {
-  padding: 8px 14px;
-  margin: 0 5px;
-  background: #e5e7eb;
-  text-decoration: none;
-  border-radius: 4px;
-  color: #1e293b;
-  font-size: 14px;
-}
-
-.pagination a:hover {
-  background: #d1d5db;
-}
-
-.pagination span {
-  margin: 0 15px;
-  color: #64748b;
-  font-size: 14px;
-}
-
-.back-link {
-  display: inline-block;
-  margin-bottom: 20px;
-  color: #2563eb;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.back-link:hover {
-  text-decoration: underline;
-}
-
-.info-banner {
-  background: #dbeafe;
-  border-left: 4px solid #3b82f6;
-  padding: 15px;
-  margin-bottom: 20px;
-  border-radius: 4px;
-  font-size: 14px;
-  color: #1e40af;
-}
-
-.info-banner strong {
-  font-weight: 600;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Sora', sans-serif; background: #0f1419; color: #e2e8f0; min-height: 100vh; padding: 30px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color: #a0aec0; text-decoration: none; font-size: 14px; font-weight: 500; margin-bottom: 25px; padding: 8px 16px; background: #1a1f2e; border: 1px solid #2d3748; border-radius: 8px; transition: all 0.2s; }
+.back-link:hover { background: #252d3d; color: #fff; border-color: #667eea; }
+h1 { font-size: 28px; font-weight: 700; color: #f7fafc; margin-bottom: 25px; }
+.stats-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+.stat-pill { flex: 1; min-width: 130px; padding: 16px 18px; border-radius: 10px; text-align: center; border: 1px solid; }
+.stat-pill h4 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; }
+.stat-pill .num { font-size: 28px; font-weight: 700; }
+.stat-pill.waiting  { background: rgba(245,158,11,0.08);  border-color: rgba(245,158,11,0.25);  color: #f59e0b; }
+.stat-pill.notified { background: rgba(59,130,246,0.08);  border-color: rgba(59,130,246,0.25);  color: #3b82f6; }
+.stat-pill.fulfilled{ background: rgba(16,185,129,0.08);  border-color: rgba(16,185,129,0.25);  color: #10b981; }
+.stat-pill.cancelled{ background: rgba(239,68,68,0.08);   border-color: rgba(239,68,68,0.25);   color: #ef4444; }
+.stat-pill.expired  { background: rgba(107,114,128,0.08); border-color: rgba(107,114,128,0.25); color: #9ca3af; }
+.controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.controls input { flex: 1; min-width: 220px; padding: 11px 14px; background: #1a1f2e; border: 1px solid #2d3748; border-radius: 8px; color: #e2e8f0; font-size: 14px; font-family: 'Sora', sans-serif; outline: none; transition: border-color 0.2s; }
+.controls input:focus { border-color: #667eea; }
+.controls input::placeholder { color: #4a5568; }
+.controls select { padding: 11px 14px; background: #1a1f2e; border: 1px solid #2d3748; border-radius: 8px; color: #e2e8f0; font-size: 14px; font-family: 'Sora', sans-serif; outline: none; cursor: pointer; }
+.controls button { padding: 11px 18px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; font-family: 'Sora', sans-serif; cursor: pointer; transition: all 0.2s; }
+.controls button:hover { transform: translateY(-1px); }
+.card { background: linear-gradient(135deg, #1a1f2e, #252d3d); border: 1px solid #2d3748; border-radius: 12px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); max-width: 1400px; }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 11px 14px; text-align: left; font-size: 11px; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: 0.7px; border-bottom: 2px solid #2d3748; }
+td { padding: 13px 14px; font-size: 13px; color: #e2e8f0; border-bottom: 1px solid rgba(45,55,72,0.5); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(102,126,234,0.04); }
+td strong { color: #f7fafc; }
+.badge { display: inline-block; padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge.waiting   { background: rgba(245,158,11,0.15);  color: #f59e0b; }
+.badge.notified  { background: rgba(59,130,246,0.15);  color: #3b82f6; }
+.badge.fulfilled { background: rgba(16,185,129,0.15);  color: #10b981; }
+.badge.cancelled { background: rgba(239,68,68,0.15);   color: #ef4444; }
+.badge.expired   { background: rgba(107,114,128,0.15); color: #9ca3af; }
+.hours-ok  { color: #10b981; font-weight: 600; font-size: 12px; }
+.hours-low { color: #ef4444; font-weight: 600; font-size: 12px; }
+.no-data { text-align: center; padding: 50px; color: #718096; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #2d3748; }
+.pagination a { padding: 7px 12px; background: #1a1f2e; border: 1px solid #2d3748; text-decoration: none; border-radius: 6px; color: #a0aec0; font-size: 13px; transition: all 0.2s; }
+.pagination a:hover { background: #252d3d; color: #fff; border-color: #667eea; }
+.pagination span { color: #718096; font-size: 13px; }
 </style>
 </head>
-
 <body>
+<a href="/" class="back-link">← Back to Dashboard</a>
+<h1>📚 Reserved Books</h1>
 
-<div class="container">
-  <a href="/" class="back-link">← Back to Dashboard</a>
-  
-  <h1>📚 Reserved Books</h1>
-  
-  <!-- INFO BANNER -->
-  <div class="info-banner">
-    <strong>🔔 How it works:</strong> When a book is returned, the first student in queue is notified and has 48 hours to collect it. If they don't collect within 48 hours, the reservation expires and the next student is notified.
-  </div>
+<div class="stats-row">
+  <div class="stat-pill waiting"> <h4>⏳ Waiting</h4><div class="num">{{ waiting_count }}</div></div>
+  <div class="stat-pill notified"><h4>🔔 Notified</h4><div class="num">{{ notified_count }}</div></div>
+  <div class="stat-pill fulfilled"><h4>✓ Fulfilled</h4><div class="num">{{ fulfilled_count }}</div></div>
+  <div class="stat-pill cancelled"><h4>✗ Cancelled</h4><div class="num">{{ cancelled_count }}</div></div>
+  <div class="stat-pill expired"> <h4>⌛ Expired</h4><div class="num">{{ expired_count }}</div></div>
+</div>
 
-  <!-- STATS -->
-  <div class="stats-row">
-    <div class="stat-card waiting">
-      <h3>⏳ Waiting</h3>
-      <div class="count">{{ waiting_count }}</div>
-    </div>
-    <div class="stat-card notified">
-      <h3>🔔 Notified</h3>
-      <div class="count">{{ notified_count }}</div>
-    </div>
-    <div class="stat-card fulfilled">
-      <h3>✓ Fulfilled</h3>
-      <div class="count">{{ fulfilled_count }}</div>
-    </div>
-    <div class="stat-card cancelled">
-      <h3>✗ Cancelled</h3>
-      <div class="count">{{ cancelled_count }}</div>
-    </div>
-    <div class="stat-card expired">
-      <h3>⌛ Expired</h3>
-      <div class="count">{{ expired_count }}</div>
-    </div>
-  </div>
+<form method="get" class="controls">
+  <input type="text" name="q" placeholder="Search student or book..." value="{{ search }}">
+  <select name="status" onchange="this.form.submit()">
+    <option value="">All Status</option>
+    <option value="WAITING"   {% if status_filter == "WAITING"   %}selected{% endif %}>⏳ Waiting</option>
+    <option value="NOTIFIED"  {% if status_filter == "NOTIFIED"  %}selected{% endif %}>🔔 Notified</option>
+    <option value="FULFILLED" {% if status_filter == "FULFILLED" %}selected{% endif %}>✓ Fulfilled</option>
+    <option value="CANCELLED" {% if status_filter == "CANCELLED" %}selected{% endif %}>✗ Cancelled</option>
+    <option value="EXPIRED"   {% if status_filter == "EXPIRED"   %}selected{% endif %}>⌛ Expired</option>
+  </select>
+  <button type="submit">🔍 Search</button>
+</form>
 
-  <!-- CONTROLS -->
-  <form method="get" class="controls">
-    <div class="search-box">
-      <input
-        type="text"
-        name="q"
-        placeholder="Search student or book..."
-        value="{{ search }}"
-      >
-      <button type="submit">🔍 Search</button>
-    </div>
-    
-    <div class="filter-group">
-      <label>Status:</label>
-      <select name="status" onchange="this.form.submit()">
-        <option value="">All</option>
-        <option value="WAITING" {% if status_filter == "WAITING" %}selected{% endif %}>Waiting</option>
-        <option value="NOTIFIED" {% if status_filter == "NOTIFIED" %}selected{% endif %}>Notified</option>
-        <option value="FULFILLED" {% if status_filter == "FULFILLED" %}selected{% endif %}>Fulfilled</option>
-        <option value="CANCELLED" {% if status_filter == "CANCELLED" %}selected{% endif %}>Cancelled</option>
-        <option value="EXPIRED" {% if status_filter == "EXPIRED" %}selected{% endif %}>Expired</option>
-      </select>
-    </div>
-  </form>
-
-  <!-- TABLE -->
+<div class="card">
   <table>
     <thead>
       <tr>
-        <th>Student ID</th>
-        <th>Student Name</th>
-        <th>Roll Number</th>
-        <th>Book Title</th>
+        <th>Student</th>
+        <th>Roll No</th>
+        <th>Book</th>
         <th>Reserved On</th>
         <th>Status</th>
         <th>Details</th>
@@ -337,83 +88,52 @@ tr:hover {
     <tbody>
       {% for r in page_obj %}
       <tr>
-        <td><strong>{{ r.student.id }}</strong></td>
-        <td>{{ r.student.name }}</td>
+        <td><strong>{{ r.student.name }}</strong></td>
         <td>{{ r.student.roll_no }}</td>
         <td>{{ r.book.title }}</td>
         <td>{{ r.reserved_at|date:"d M Y, h:i A" }}</td>
         <td>
           <span class="badge {{ r.status|lower }}">
-            {% if r.status == "WAITING" %}
-              ⏳ Waiting
-            {% elif r.status == "NOTIFIED" %}
-              🔔 Notified
-            {% elif r.status == "FULFILLED" %}
-              ✓ Fulfilled
-            {% elif r.status == "CANCELLED" %}
-              ✗ Cancelled
-            {% else %}
-              ⌛ Expired
-            {% endif %}
+            {% if r.status == "WAITING"   %}⏳ Waiting
+            {% elif r.status == "NOTIFIED"  %}🔔 Notified
+            {% elif r.status == "FULFILLED" %}✓ Fulfilled
+            {% elif r.status == "CANCELLED" %}✗ Cancelled
+            {% else %}⌛ Expired{% endif %}
           </span>
         </td>
         <td>
-          {% if r.status == "NOTIFIED" %}
-            <div style="font-size: 12px; color: #1e40af;">
-              <strong>Deadline:</strong> {{ r.collection_deadline|date:"d M, h:i A" }}<br>
-              {% if r.hours_remaining %}
-                {% if r.hours_remaining < 12 %}
-                  <span style="color: #dc2626; font-weight: 600;">
-                    {{ r.hours_remaining }}h remaining
-                  </span>
-                {% else %}
-                  <span style="color: #16a34a; font-weight: 600;">
-                    {{ r.hours_remaining }}h remaining
-                  </span>
-                {% endif %}
+          {% if r.status == "NOTIFIED" and r.collection_deadline %}
+            <div style="font-size:12px;color:#a0aec0;">{{ r.collection_deadline|date:"d M, h:i A" }}</div>
+            {% if r.hours_remaining %}
+              {% if r.hours_remaining < 12 %}
+                <span class="hours-low">⚡ {{ r.hours_remaining }}h left</span>
+              {% else %}
+                <span class="hours-ok">{{ r.hours_remaining }}h left</span>
               {% endif %}
-            </div>
+            {% endif %}
           {% elif r.status == "EXPIRED" %}
-            <span style="font-size: 12px; color: #6b7280;">Time expired</span>
-          {% else %}
-            <span style="font-size: 12px; color: #94a3b8;">—</span>
-          {% endif %}
+            <span style="font-size:12px;color:#6b7280;">Time expired</span>
+          {% else %}—{% endif %}
         </td>
       </tr>
       {% empty %}
-      <tr>
-        <td colspan="7" class="no-data">
-          {% if search %}
-            No reservations found matching "{{ search }}"
-          {% else %}
-            No reservations found
-          {% endif %}
-        </td>
-      </tr>
+      <tr><td colspan="6" class="no-data">{% if search %}No results for "{{ search }}"{% else %}No reservations found{% endif %}</td></tr>
       {% endfor %}
     </tbody>
   </table>
-
-  <!-- PAGINATION -->
   {% if page_obj.paginator.num_pages > 1 %}
   <div class="pagination">
     {% if page_obj.has_previous %}
-      <a href="?q={{ search }}&status={{ status_filter }}&page=1">⏮ First</a>
-      <a href="?q={{ search }}&status={{ status_filter }}&page={{ page_obj.previous_page_number }}">⬅ Previous</a>
+      <a href="?q={{ search }}&status={{ status_filter }}&page=1">⏮</a>
+      <a href="?q={{ search }}&status={{ status_filter }}&page={{ page_obj.previous_page_number }}">← Prev</a>
     {% endif %}
-
-    <span>
-      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-    </span>
-
+    <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
     {% if page_obj.has_next %}
-      <a href="?q={{ search }}&status={{ status_filter }}&page={{ page_obj.next_page_number }}">Next ➡</a>
-      <a href="?q={{ search }}&status={{ status_filter }}&page={{ page_obj.paginator.num_pages }}">Last ⏭</a>
+      <a href="?q={{ search }}&status={{ status_filter }}&page={{ page_obj.next_page_number }}">Next →</a>
+      <a href="?q={{ search }}&status={{ status_filter }}&page={{ page_obj.paginator.num_pages }}">⏭</a>
     {% endif %}
   </div>
   {% endif %}
-
 </div>
-
 </body>
 </html>

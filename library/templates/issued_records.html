@@ -1,80 +1,112 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Issued Records</title>
-
+<title>Issued Records – Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body { font-family: Arial; background:#f4f6f8; padding:30px; }
-table { width:100%; border-collapse:collapse; background:white; }
-th, td { padding:10px; border-bottom:1px solid #ddd; }
-th { background:#f1f5f9; }
-.overdue { color:red; font-weight:bold; }
-.pagination { margin-top:15px; text-align:center; }
-.pagination a {
-  padding:6px 10px;
-  background:#e5e7eb;
-  margin:0 4px;
-  text-decoration:none;
-  border-radius:4px;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Sora', sans-serif; background: #0f1419; color: #e2e8f0; min-height: 100vh; padding: 30px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color: #a0aec0; text-decoration: none; font-size: 14px; font-weight: 500; margin-bottom: 25px; padding: 8px 16px; background: #1a1f2e; border: 1px solid #2d3748; border-radius: 8px; transition: all 0.2s; }
+.back-link:hover { background: #252d3d; color: #fff; border-color: #667eea; }
+h1 { font-size: 28px; font-weight: 700; color: #f7fafc; margin-bottom: 25px; }
+.card { background: linear-gradient(135deg, #1a1f2e, #252d3d); border: 1px solid #2d3748; border-radius: 12px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); max-width: 1400px; }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 12px 16px; text-align: left; font-size: 11px; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 2px solid #2d3748; }
+td { padding: 13px 16px; font-size: 14px; color: #e2e8f0; border-bottom: 1px solid rgba(45,55,72,0.6); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(102,126,234,0.04); }
+td strong { color: #f7fafc; }
+.badge { display: inline-block; padding: 4px 11px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.badge.issued   { background: rgba(59,130,246,0.15); color: #3b82f6; }
+.badge.returned { background: rgba(16,185,129,0.15); color: #10b981; }
+.badge.overdue  { background: rgba(239,68,68,0.15);  color: #ef4444; }
+.return-btn { padding: 6px 14px; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; font-family: 'Sora', sans-serif; transition: all 0.2s; }
+.return-btn:hover { transform: translateY(-1px); }
+.fine-text { color: #ef4444; font-weight: 600; }
+.no-fine { color: #718096; }
+.completed-text { color: #10b981; font-size: 13px; font-weight: 600; }
+.no-data { text-align: center; padding: 60px; color: #718096; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #2d3748; }
+.pagination a { padding: 8px 14px; background: #1a1f2e; border: 1px solid #2d3748; text-decoration: none; border-radius: 6px; color: #a0aec0; font-size: 13px; transition: all 0.2s; }
+.pagination a:hover { background: #252d3d; color: #fff; border-color: #667eea; }
+.pagination span { color: #718096; font-size: 13px; padding: 0 8px; }
 </style>
 </head>
-
 <body>
 
-<h2>📄 Issued Book Records</h2>
-<table>
+<a href="/" class="back-link">← Back to Dashboard</a>
+<h1>📋 Issued Book Records</h1>
+
+<div class="card">
+  <table>
+    <thead>
       <tr>
         <th>Student ID</th>
         <th>Student Name</th>
         <th>Book</th>
-        <th>Issued</th>
-        <th>Due</th>
+        <th>Issued On</th>
+        <th>Due Date</th>
         <th>Status</th>
         <th>Fine</th>
         <th>Action</th>
       </tr>
-
+    </thead>
+    <tbody>
       {% for i in page_obj %}
       <tr>
-        <td>{{ i.student.id }}</td>
-        <td>{{ i.student.name }}</td>
+        <td><span style="font-family:monospace;color:#667eea;font-size:12px;">#{{ i.student.id }}</span></td>
+        <td><strong>{{ i.student.name }}</strong></td>
         <td>{{ i.book.title }}</td>
-        <td>{{ i.issued_at }}</td>
-        <td>{{ i.due_date }}</td>
-        <td class="{% if i.is_overdue %}overdue{% endif %}">
-          {{ i.status }}
+        <td>{{ i.issued_at|date:"d M Y" }}</td>
+        <td>{{ i.due_date|date:"d M Y" }}</td>
+        <td>
+          {% if i.status == "RETURNED" %}
+            <span class="badge returned">✓ Returned</span>
+          {% elif i.status == "OVERDUE" %}
+            <span class="badge overdue">⚠️ Overdue</span>
+          {% else %}
+            <span class="badge issued">📚 Issued</span>
+          {% endif %}
         </td>
-        <td>₹ {{ i.fine_amount }}</td>
+        <td>
+          {% if i.fine_amount > 0 %}
+            <span class="fine-text">₹{{ i.fine_amount }}</span>
+          {% else %}
+            <span class="no-fine">—</span>
+          {% endif %}
+        </td>
         <td>
           {% if i.status != "RETURNED" %}
           <form method="post" style="margin:0;">
             {% csrf_token %}
             <input type="hidden" name="issue_id" value="{{ i.id }}">
             <input type="hidden" name="page" value="{{ page_obj.number }}">
-            <button class="return" name="return_book">Return</button>
+            <button class="return-btn" name="return_book">↩ Return</button>
           </form>
           {% else %}
-            ✔ Returned
+            <span class="completed-text">✓ Completed</span>
           {% endif %}
         </td>
       </tr>
       {% empty %}
-      <tr>
-        <td colspan="8">No records found</td>
-      </tr>
+      <tr><td colspan="8" class="no-data">No records found</td></tr>
       {% endfor %}
-</table>
+    </tbody>
+  </table>
 
-<div class="pagination">
-  {% if page_obj.has_previous %}
-    <a href="?page={{ page_obj.previous_page_number }}">⬅ Prev</a>
-  {% endif %}
-
-  Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-
-  {% if page_obj.has_next %}
-    <a href="?page={{ page_obj.next_page_number }}">Next ➡</a>
+  {% if page_obj.paginator.num_pages > 1 %}
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="?page=1">⏮ First</a>
+      <a href="?page={{ page_obj.previous_page_number }}">← Prev</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}">Next →</a>
+      <a href="?page={{ page_obj.paginator.num_pages }}">Last ⏭</a>
+    {% endif %}
+  </div>
   {% endif %}
 </div>
 

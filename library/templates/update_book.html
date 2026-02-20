@@ -1,79 +1,78 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Update Book Copies</title>
-
+<title>Update Book – Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body {
-  font-family: Arial;
-  background:#f4f6f8;
-  padding:30px;
-}
-
-.box {
-  background:white;
-  padding:20px;
-  width:420px;
-  box-shadow:0 2px 6px rgba(0,0,0,.1);
-}
-
-input, button {
-  width:100%;
-  padding:8px;
-  margin-top:10px;
-}
-
-button {
-  background:#2563eb;
-  color:white;
-  border:none;
-  cursor:pointer;
-}
-
-.success { color:green; margin-top:10px; }
-.error { color:red; margin-top:10px; font-weight:bold; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Sora', sans-serif; background: #0f1419; color: #e2e8f0; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; }
+.wrapper { width: 100%; max-width: 480px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color: #a0aec0; text-decoration: none; font-size: 14px; font-weight: 500; margin-bottom: 25px; padding: 8px 16px; background: #1a1f2e; border: 1px solid #2d3748; border-radius: 8px; transition: all 0.2s; }
+.back-link:hover { background: #252d3d; color: #fff; border-color: #667eea; }
+h1 { font-size: 28px; font-weight: 700; color: #f7fafc; margin-bottom: 25px; }
+.card { background: linear-gradient(135deg, #1a1f2e, #252d3d); border: 1px solid #2d3748; border-radius: 12px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.book-info { background: rgba(102,126,234,0.08); border: 1px solid rgba(102,126,234,0.2); border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+.book-info .book-title { font-size: 16px; font-weight: 600; color: #f7fafc; margin-bottom: 12px; }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(45,55,72,0.5); font-size: 14px; }
+.info-row:last-child { border-bottom: none; }
+.info-row span:first-child { color: #a0aec0; }
+.info-row span:last-child { font-weight: 600; color: #f7fafc; }
+label { display: block; font-size: 12px; font-weight: 600; color: #a0aec0; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; }
+input[type="number"] { width: 100%; padding: 12px 14px; background: #0f1419; border: 1px solid #2d3748; border-radius: 8px; color: #e2e8f0; font-size: 14px; font-family: 'Sora', sans-serif; outline: none; transition: border-color 0.2s; }
+input[type="number"]:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.15); }
+.submit-btn { width: 100%; margin-top: 20px; padding: 13px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; font-family: 'Sora', sans-serif; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(102,126,234,0.3); }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+.success { margin-top: 16px; padding: 13px 15px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: #10b981; border-radius: 8px; font-size: 14px; font-weight: 500; }
+.error { margin-top: 16px; padding: 13px 15px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #ef4444; border-radius: 8px; font-size: 14px; font-weight: 500; }
 </style>
 </head>
-
 <body>
+<div class="wrapper">
+  <a href="/books/" class="back-link">← Back to All Books</a>
+  <h1>📘 Update Book Copies</h1>
 
-<h2>📘 Update Book Copies</h2>
+  <div class="card">
+    {% if error and not book %}
+      <div class="error">❌ {{ error }}</div>
+      <a href="/books/" style="display:inline-block;margin-top:12px;color:#667eea;font-size:14px;">← Go back to books</a>
+    {% else %}
+      <div class="book-info">
+        <div class="book-title">📖 {{ book.title }}</div>
 
-<div class="box">
+        <div class="info-row">
+          <span>Total Copies</span>
+          <span>{{ book.total_copies }}</span>
+        </div>
 
-  <!-- ❌ ERROR STATE -->
-  {% if error %}
-    <p class="error">{{ error }}</p>
-    <a href="/books/">⬅ Back to Books</a>
+        <div class="info-row">
+          <span>Available</span>
+          {% if book.available_copies == 0 %}
+            <span style="color:#ef4444">{{ book.available_copies }}</span>
+          {% elif book.available_copies <= 2 %}
+            <span style="color:#f59e0b">{{ book.available_copies }}</span>
+          {% else %}
+            <span style="color:#10b981">{{ book.available_copies }}</span>
+          {% endif %}
+        </div>
 
-  <!-- ✅ NORMAL STATE -->
-  {% else %}
-    <p><b>Book:</b> {{ book.title }}</p>
-    <p><b>Total Copies:</b> {{ book.total_copies }}</p>
-    <p><b>Available Copies:</b> {{ book.available_copies }}</p>
+        <div class="info-row">
+          <span>Issued</span>
+          <span>{{ issued_count }}</span>
+        </div>
+      </div>
 
-    <form method="post">
-      {% csrf_token %}
-      <input
-        type="number"
-        name="new_copies"
-        placeholder="Enter new copies"
-        min="1"
-        required
-      >
-      <button>Add Copies</button>
-    </form>
+      <form method="post">
+        {% csrf_token %}
+        <label>Number of New Copies to Add</label>
+        <input type="number" name="new_copies" placeholder="Enter quantity" min="1" required>
+        <button type="submit" class="submit-btn">➕ Add Copies</button>
+      </form>
 
-    {% if msg %}
-      <p class="success">{{ msg }}</p>
+      {% if msg %}<div class="success">✅ {{ msg }}</div>{% endif %}
+      {% if error %}<div class="error">❌ {{ error }}</div>{% endif %}
     {% endif %}
-  {% endif %}
-
+  </div>
 </div>
-
-<script>
-console.log("Update book copies loaded");
-</script>
-
 </body>
 </html>
